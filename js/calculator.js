@@ -1,132 +1,90 @@
-/**
- * Calculate monthly electricity emissions in kg CO2e.
- * Formula: (electricityKwh * factor) / householdSize
- */
-window.calculateElectricity = function(profile) {
-  const kwh = window.toNonNegativeNumber(profile.electricityKwh);
-  const householdSize = window.toPositiveInteger(profile.householdSize);
-  const factor = window.emissionFactors.electricity.defaultKgPerKwh;
-  return window.roundKg((kwh * factor) / householdSize);
-};
+(function registerCalculator(app) {
+  const { data, utils } = app;
 
-/**
- * Calculate monthly transport emissions in kg CO2e.
- * Formula: weeklyCommuteKm * factor * (52 / 12)
- */
-window.calculateTransport = function(profile) {
-  const distance = window.toNonNegativeNumber(profile.weeklyCommuteKm);
-  const mode = profile.commuteMode || "walk";
-  const factorKeysByMode = {
-    car: "carKgPerKm",
-    bike: "bikeKgPerKm",
-    bus: "busKgPerKm",
-    train: "trainKgPerKm",
-    walk: "walkKgPerKm",
-    cycle: "cycleKgPerKm"
-  };
-  const factorKey = factorKeysByMode[mode] || "walkKgPerKm";
-
-  const factor = window.emissionFactors.transport[factorKey] !== undefined 
-    ? window.emissionFactors.transport[factorKey] 
-    : 0;
-
-  const weeksPerMonth = 52 / 12;
-  return window.roundKg(distance * factor * weeksPerMonth);
-};
-
-/**
- * Calculate monthly food emissions in kg CO2e.
- */
-window.calculateFood = function(profile) {
-  const diet = profile.dietType || "mixed";
-  return window.emissionFactors.foodMonthly[diet] || 150;
-};
-
-/**
- * Calculate monthly waste emissions in kg CO2e.
- */
-window.calculateWaste = function(profile) {
-  const habit = profile.recyclingHabit || "medium";
-  return window.emissionFactors.wasteMonthly[habit] || 18;
-};
-
-/**
- * Calculate monthly shopping emissions in kg CO2e.
- */
-window.calculateShopping = function(profile) {
-  const freq = profile.shoppingFrequency || "medium";
-  return window.emissionFactors.shoppingMonthly[freq] || 45;
-};
-
-/**
- * Calculate monthly average flight emissions in kg CO2e.
- * Formula: (flightsPerYear * factor) / 12
- */
-window.calculateFlights = function(profile) {
-  const flights = window.toNonNegativeNumber(profile.flightsPerYear);
-  const factor = window.emissionFactors.flights.averageKgPerFlight;
-  return window.roundKg((flights * factor) / 12);
-};
-
-/**
- * Calculate Eco Score from 0 to 100.
- * Formula: 100 - Math.min((yearlyKg / 6000) * 100, 100)
- */
-window.calculateEcoScore = function(yearlyKg) {
-  const max = 6000;
-  const safeYearlyKg = window.toNonNegativeNumber(yearlyKg);
-  const score = 100 - Math.min((safeYearlyKg / max) * 100, 100);
-  return Math.round(score);
-};
-
-/**
- * Identify the category with the highest emission.
- */
-window.getHighestCategory = function(categories) {
-  let highestKey = "";
-  let highestVal = -1;
-
-  for (const [key, val] of Object.entries(categories)) {
-    if (val > highestVal) {
-      highestVal = val;
-      highestKey = key;
-    }
+  function calculateElectricity(profile) {
+    const kwh = utils.toNonNegativeNumber(profile.electricityKwh);
+    const householdSize = utils.toPositiveInteger(profile.householdSize);
+    const factor = data.emissionFactors.electricity.defaultKgPerKwh;
+    return utils.roundKg((kwh * factor) / householdSize);
   }
 
-  return highestKey;
-};
+  function calculateTransport(profile) {
+    const distance = utils.toNonNegativeNumber(profile.weeklyCommuteKm);
+    const factorKeysByMode = {
+      car: "carKgPerKm",
+      bike: "bikeKgPerKm",
+      bus: "busKgPerKm",
+      train: "trainKgPerKm",
+      walk: "walkKgPerKm",
+      cycle: "cycleKgPerKm"
+    };
+    const factorKey = factorKeysByMode[profile.commuteMode || "walk"] || "walkKgPerKm";
+    const factor = data.emissionFactors.transport[factorKey] ?? 0;
+    return utils.roundKg(distance * factor * (52 / 12));
+  }
 
-/**
- * Calculate the total monthly and yearly footprint.
- * Returns a result object.
- */
-window.calculateTotalFootprint = function(profile) {
-  const electricity = window.calculateElectricity(profile);
-  const transport = window.calculateTransport(profile);
-  const food = window.calculateFood(profile);
-  const waste = window.calculateWaste(profile);
-  const shopping = window.calculateShopping(profile);
-  const flightsMonthlyAverage = window.calculateFlights(profile);
+  function calculateFood(profile) {
+    return data.emissionFactors.foodMonthly[profile.dietType || "mixed"] || 150;
+  }
 
-  const categories = {
-    electricity,
-    transport,
-    food,
-    waste,
-    shopping,
-    flights: flightsMonthlyAverage
+  function calculateWaste(profile) {
+    return data.emissionFactors.wasteMonthly[profile.recyclingHabit || "medium"] || 18;
+  }
+
+  function calculateShopping(profile) {
+    return data.emissionFactors.shoppingMonthly[profile.shoppingFrequency || "medium"] || 45;
+  }
+
+  function calculateFlights(profile) {
+    const flights = utils.toNonNegativeNumber(profile.flightsPerYear);
+    const factor = data.emissionFactors.flights.averageKgPerFlight;
+    return utils.roundKg((flights * factor) / 12);
+  }
+
+  function calculateEcoScore(yearlyKg) {
+    const safeYearlyKg = utils.toNonNegativeNumber(yearlyKg);
+    const score = 100 - Math.min((safeYearlyKg / 6000) * 100, 100);
+    return Math.round(score);
+  }
+
+  function getHighestCategory(categories) {
+    return Object.entries(categories).reduce(
+      (highest, [key, value]) => (value > highest.value ? { key, value } : highest),
+      { key: "", value: -1 }
+    ).key;
+  }
+
+  function calculateTotalFootprint(profile) {
+    const categories = {
+      electricity: calculateElectricity(profile),
+      transport: calculateTransport(profile),
+      food: calculateFood(profile),
+      waste: calculateWaste(profile),
+      shopping: calculateShopping(profile),
+      flights: calculateFlights(profile)
+    };
+
+    const totalMonthlyKg = Object.values(categories).reduce((sum, value) => sum + value, 0);
+    const totalYearlyKg = totalMonthlyKg * 12;
+
+    return {
+      totalMonthlyKg,
+      totalYearlyKg,
+      ecoScore: calculateEcoScore(totalYearlyKg),
+      highestCategory: getHighestCategory(categories),
+      categories
+    };
+  }
+
+  app.calculator = {
+    calculateElectricity,
+    calculateTransport,
+    calculateFood,
+    calculateWaste,
+    calculateShopping,
+    calculateFlights,
+    calculateEcoScore,
+    getHighestCategory,
+    calculateTotalFootprint
   };
-
-  const totalMonthlyKg = electricity + transport + food + waste + shopping + flightsMonthlyAverage;
-  const totalYearlyKg = totalMonthlyKg * 12;
-  const ecoScore = window.calculateEcoScore(totalYearlyKg);
-  const highestCategory = window.getHighestCategory(categories);
-
-  return {
-    totalMonthlyKg,
-    totalYearlyKg,
-    ecoScore,
-    highestCategory,
-    categories
-  };
-};
+})(window.CarbonCompanion);

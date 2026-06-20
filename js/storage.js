@@ -1,85 +1,54 @@
-const PROFILE_KEY = "carbon_companion_profile";
-const RESULT_KEY = "carbon_companion_result";
-const COMPLETED_ACTIONS_KEY = "carbon_companion_completed_actions";
+(function registerStorage(app) {
+  const PROFILE_KEY = "carbon_companion_profile";
+  const RESULT_KEY = "carbon_companion_result";
+  const COMPLETED_ACTIONS_KEY = "carbon_companion_completed_actions";
 
-/**
- * Save user profile to localStorage.
- */
-window.saveProfile = function(profile) {
-  try {
-    localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
-  } catch (e) {
-    console.error("Failed to save profile to localStorage:", e);
+  function saveJson(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (error) {
+      console.error(`Failed to save ${key} to localStorage:`, error);
+    }
   }
-};
 
-/**
- * Load user profile from localStorage. Returns null if not found.
- */
-window.loadProfile = function() {
-  try {
-    const data = localStorage.getItem(PROFILE_KEY);
-    return data ? JSON.parse(data) : null;
-  } catch (e) {
-    return null;
+  function loadJson(key, fallback) {
+    try {
+      const data = localStorage.getItem(key);
+      return data ? JSON.parse(data) : fallback;
+    } catch (error) {
+      return fallback;
+    }
   }
-};
 
-/**
- * Save footprint calculation results to localStorage.
- */
-window.saveResult = function(result) {
-  try {
-    localStorage.setItem(RESULT_KEY, JSON.stringify(result));
-  } catch (e) {
-    console.error("Failed to save result to localStorage:", e);
+  function removeKeys(keys) {
+    try {
+      keys.forEach((key) => localStorage.removeItem(key));
+    } catch (error) {
+      console.error("Failed to clear localStorage:", error);
+    }
   }
-};
 
-/**
- * Load footprint calculation results from localStorage. Returns null if not found.
- */
-window.loadResult = function() {
-  try {
-    const data = localStorage.getItem(RESULT_KEY);
-    return data ? JSON.parse(data) : null;
-  } catch (e) {
-    return null;
-  }
-};
-
-/**
- * Save completed action IDs array to localStorage.
- */
-window.saveCompletedActions = function(actionIds) {
-  try {
-    localStorage.setItem(COMPLETED_ACTIONS_KEY, JSON.stringify(actionIds));
-  } catch (e) {
-    console.error("Failed to save completed actions to localStorage:", e);
-  }
-};
-
-/**
- * Load completed action IDs array from localStorage. Returns empty array if not found.
- */
-window.loadCompletedActions = function() {
-  try {
-    const data = localStorage.getItem(COMPLETED_ACTIONS_KEY);
-    return data ? JSON.parse(data) : [];
-  } catch (e) {
-    return [];
-  }
-};
-
-/**
- * Clear all data stored in localStorage for this app.
- */
-window.clearAllData = function() {
-  try {
-    localStorage.removeItem(PROFILE_KEY);
-    localStorage.removeItem(RESULT_KEY);
-    localStorage.removeItem(COMPLETED_ACTIONS_KEY);
-  } catch (e) {
-    console.error("Failed to clear localStorage:", e);
-  }
-};
+  app.storage = {
+    saveProfile(profile) {
+      saveJson(PROFILE_KEY, profile);
+    },
+    loadProfile() {
+      return loadJson(PROFILE_KEY, null);
+    },
+    saveResult(result) {
+      saveJson(RESULT_KEY, result);
+    },
+    loadResult() {
+      return loadJson(RESULT_KEY, null);
+    },
+    saveCompletedActions(actionIds) {
+      saveJson(COMPLETED_ACTIONS_KEY, actionIds);
+    },
+    loadCompletedActions() {
+      return loadJson(COMPLETED_ACTIONS_KEY, []);
+    },
+    clearAllData() {
+      removeKeys([PROFILE_KEY, RESULT_KEY, COMPLETED_ACTIONS_KEY]);
+    }
+  };
+})(window.CarbonCompanion);

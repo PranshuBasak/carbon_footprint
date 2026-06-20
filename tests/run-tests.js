@@ -36,12 +36,19 @@ function setupBrowserGlobals() {
 }
 
 setupBrowserGlobals();
+loadBrowserScript("js/namespace.js");
 loadBrowserScript("js/data.js");
 loadBrowserScript("js/utils.js");
 loadBrowserScript("js/calculator.js");
 loadBrowserScript("js/storage.js");
 loadBrowserScript("js/assistant.js");
-loadBrowserScript("js/ui.js");
+loadBrowserScript("js/icons.js");
+loadBrowserScript("js/dashboard.js");
+loadBrowserScript("js/actions.js");
+loadBrowserScript("js/chat.js");
+loadBrowserScript("js/simulator.js");
+
+const { assistant, calculator, simulator, storage, ui, utils } = window.CarbonCompanion;
 
 const demoProfile = {
   householdSize: 4,
@@ -60,7 +67,7 @@ const demoProfile = {
 };
 
 test("demo profile calculation returns stable category totals", () => {
-  const result = window.calculateTotalFootprint(demoProfile);
+  const result = calculator.calculateTotalFootprint(demoProfile);
 
   assert.deepStrictEqual(result.categories, {
     electricity: 32,
@@ -77,12 +84,12 @@ test("demo profile calculation returns stable category totals", () => {
 });
 
 test("calculator handles edge cases without negative or invalid output", () => {
-  assert.strictEqual(window.calculateElectricity({ electricityKwh: 100, householdSize: 0 }), 70);
-  assert.strictEqual(window.calculateTransport({ commuteMode: "unknown", weeklyCommuteKm: 100 }), 0);
-  assert.strictEqual(window.calculateEcoScore(0), 100);
-  assert.strictEqual(window.calculateEcoScore(12000), 0);
+  assert.strictEqual(calculator.calculateElectricity({ electricityKwh: 100, householdSize: 0 }), 70);
+  assert.strictEqual(calculator.calculateTransport({ commuteMode: "unknown", weeklyCommuteKm: 100 }), 0);
+  assert.strictEqual(calculator.calculateEcoScore(0), 100);
+  assert.strictEqual(calculator.calculateEcoScore(12000), 0);
 
-  const result = window.calculateTotalFootprint({
+  const result = calculator.calculateTotalFootprint({
     householdSize: "bad",
     electricityKwh: "bad",
     commuteMode: "unknown",
@@ -110,18 +117,18 @@ test("assistant detects expected common intents", () => {
   ];
 
   for (const [message, intent] of cases) {
-    assert.strictEqual(window.detectIntent(message), intent);
+    assert.strictEqual(assistant.detectIntent(message), intent);
   }
 });
 
 test("assistant replies use current footprint context", () => {
-  const result = window.calculateTotalFootprint({
+  const result = calculator.calculateTotalFootprint({
     ...demoProfile,
     commuteMode: "car",
     weeklyCommuteKm: 500,
     dietType: "vegan"
   });
-  const reply = window.generateAssistantReply("What should I reduce first?", demoProfile, result);
+  const reply = assistant.generateAssistantReply("What should I reduce first?", demoProfile, result);
 
   assert.match(reply, /transport/i);
   assert.match(reply, /Expected Impact/i);
@@ -137,7 +144,7 @@ test("recommendations prioritize highest category and user preferences", () => {
     categories: { transport: 70, electricity: 10, food: 10, waste: 5, shopping: 5, flights: 0 }
   };
 
-  const recommendations = window.getRecommendedActions(result, { budget: "low", effort: "easy" });
+  const recommendations = ui.getRecommendedActions(result, { budget: "low", effort: "easy" });
 
   assert.strictEqual(recommendations.length, 3);
   assert.ok(recommendations.every((action) => action.category === "transport"));
@@ -155,21 +162,21 @@ test("storage saves, loads, clears, and recovers from corrupt JSON", () => {
   };
 
   try {
-    window.saveProfile(profile);
-    window.saveResult(result);
-    window.saveCompletedActions(["transport_01"]);
+    storage.saveProfile(profile);
+    storage.saveResult(result);
+    storage.saveCompletedActions(["transport_01"]);
 
-    assert.deepStrictEqual(window.loadProfile(), profile);
-    assert.deepStrictEqual(window.loadResult(), result);
-    assert.deepStrictEqual(window.loadCompletedActions(), ["transport_01"]);
+    assert.deepStrictEqual(storage.loadProfile(), profile);
+    assert.deepStrictEqual(storage.loadResult(), result);
+    assert.deepStrictEqual(storage.loadCompletedActions(), ["transport_01"]);
 
     localStorage.setItem("carbon_companion_profile", "{bad json");
     localStorage.setItem("carbon_companion_completed_actions", "{bad json");
-    assert.strictEqual(window.loadProfile(), null);
-    assert.deepStrictEqual(window.loadCompletedActions(), []);
+    assert.strictEqual(storage.loadProfile(), null);
+    assert.deepStrictEqual(storage.loadCompletedActions(), []);
 
-    window.clearAllData();
-    assert.strictEqual(window.loadResult(), null);
+    storage.clearAllData();
+    assert.strictEqual(storage.loadResult(), null);
     assert.deepStrictEqual(consoleErrors, []);
   } finally {
     console.error = originalConsoleError;
@@ -177,13 +184,59 @@ test("storage saves, loads, clears, and recovers from corrupt JSON", () => {
 });
 
 test("utility helpers escape HTML and format display values", () => {
-  assert.strictEqual(window.escapeHtml("<img src=x onerror=alert(1)>"), "&lt;img src=x onerror=alert(1)&gt;");
-  assert.strictEqual(window.formatCategoryName("flights"), "Flights");
-  assert.strictEqual(window.calculatePercent(25, 200), 13);
-  assert.strictEqual(window.formatKg(1234), "1,234 kg");
+  assert.strictEqual(utils.escapeHtml("<img src=x onerror=alert(1)>"), "&lt;img src=x onerror=alert(1)&gt;");
+  assert.strictEqual(utils.formatCategoryName("flights"), "Flights");
+  assert.strictEqual(utils.calculatePercent(25, 200), 13);
+  assert.strictEqual(utils.formatKg(1234), "1,234 kg");
 });
 
-test("static accessibility keeps labels, heading order, and accessible names aligned", () => {
+test("CarbonCompanion namespace is the only broad public API", () => {
+  assert.ok(window.CarbonCompanion);
+  for (const moduleName of ["data", "utils", "calculator", "assistant", "storage", "ui", "simulator", "app"]) {
+    assert.ok(window.CarbonCompanion[moduleName], `Missing namespace module: ${moduleName}`);
+  }
+
+  const retiredGlobals = [
+    "calculateTotalFootprint",
+    "generateAssistantReply",
+    "renderDashboard",
+    "renderRecommendations",
+    "saveProfile",
+    "categoryIcons",
+    "actionLibrary"
+  ];
+
+  for (const name of retiredGlobals) {
+    assert.strictEqual(window[name], undefined, `Unexpected old global remains: ${name}`);
+  }
+});
+
+test("simulator exposes pure savings logic", () => {
+  const baseline = calculator.calculateTotalFootprint({
+    ...demoProfile,
+    commuteMode: "car",
+    weeklyCommuteKm: 210,
+    dietType: "mixed",
+    shoppingFrequency: "high"
+  });
+
+  const result = simulator.calculateScenario(baseline, {
+    electricityReductionPercent: 10,
+    commuteDaysReduction: 2,
+    targetDiet: "vegetarian",
+    shoppingReductionPercent: 50
+  });
+
+  assert.deepStrictEqual(result, {
+    monthlySavings: 145,
+    yearlySavings: 1740,
+    newMonthlyTotal: 330,
+    newYearlyTotal: 3960,
+    newScore: 34
+  });
+});
+
+test("static quality keeps labels, heading order, scripts, and repo surface clean", () => {
   const html = fs.readFileSync(path.join(rootDir, "index.html"), "utf8");
   const formControlIds = [...html.matchAll(/<(?:input|select)\b[^>]*\bid="([^"]+)"/g)]
     .map((match) => match[1])
@@ -195,6 +248,37 @@ test("static accessibility keeps labels, heading order, and accessible names ali
 
   assert.doesNotMatch(html, /class="brand nav-link"[^>]*aria-label=/);
   assert.doesNotMatch(html, /id="chat-launcher-btn"[^>]*aria-label="Toggle chat bubble with Terra"/);
+  assert.doesNotMatch(html, /style="/);
+  assert.strictEqual(fs.existsSync(path.join(rootDir, "Plan.md")), false);
+
+  const textFiles = ["index.html", "README.md", ...fs.readdirSync(path.join(rootDir, "js")).map((name) => `js/${name}`)];
+  for (const file of textFiles) {
+    const text = fs.readFileSync(path.join(rootDir, file), "utf8");
+    assert.doesNotMatch(text, /COâ|Ã|ð|â‚|â€|Ÿ/, `Mojibake marker found in ${file}`);
+  }
+
+  const expectedScripts = [
+    "js/namespace.js",
+    "js/data.js",
+    "js/utils.js",
+    "js/calculator.js",
+    "js/storage.js",
+    "js/assistant.js",
+    "js/icons.js",
+    "js/dashboard.js",
+    "js/actions.js",
+    "js/chat.js",
+    "js/simulator.js",
+    "js/script.js"
+  ];
+  const actualScripts = [...html.matchAll(/<script src="([^"]+)" defer><\/script>/g)].map((match) => match[1]);
+  assert.deepStrictEqual(actualScripts, expectedScripts);
+
+  const innerHtmlCount = fs.readdirSync(path.join(rootDir, "js"))
+    .map((name) => fs.readFileSync(path.join(rootDir, "js", name), "utf8"))
+    .join("\n")
+    .match(/innerHTML/g)?.length || 0;
+  assert.ok(innerHtmlCount <= 1, `Expected at most 1 innerHTML use, found ${innerHtmlCount}`);
 
   const headingLevels = [...html.matchAll(/<h([1-6])\b/g)].map((match) => Number(match[1]));
   for (let index = 1; index < headingLevels.length; index += 1) {

@@ -45,7 +45,7 @@
     <!-- PAGE 1: HOME/LANDING -->
     <div class="page-container" id="page-home">
       <!-- Hero Section -->
-      <section class="hero" id="hero-section" style="margin-bottom: 40px;">
+      <section class="hero hero-spaced" id="hero-section">
         <div class="hero-content">
           <h1>Meet Terra, Your Climate Coach</h1>
           <p class="hero-subtitle">
@@ -156,9 +156,9 @@
                 <line x1="15" y1="12" x2="16" y2="12"></line>
               </svg>
             </div>
-            <h3>CO₂e (Carbon Dioxide Equivalent)</h3>
+            <h3>CO2e (Carbon Dioxide Equivalent)</h3>
             <p>
-              Not all greenhouse gases are created equal. Methane traps around 28 times more heat than carbon dioxide over 100 years. To simplify tracking, scientists use <strong>CO₂e</strong> as a universal unit of measurement. It standardizes the warming impact of various gases into the equivalent mass of CO₂ required to cause the same greenhouse effect.
+              Not all greenhouse gases are created equal. Methane traps around 28 times more heat than carbon dioxide over 100 years. To simplify tracking, scientists use <strong>CO2e</strong> as a universal unit of measurement. It standardizes the warming impact of various gases into the equivalent mass of CO2 required to cause the same greenhouse effect.
             </p>
           </div>
 
@@ -173,7 +173,7 @@
             </div>
             <h3>Emission Factors</h3>
             <p>
-              How do we know that riding a motorbike for 10 km produces a certain footprint? Carbon accounting relies on <strong>Emission Factors</strong>. These are standardized coefficients that convert activities (e.g., consuming 1 kWh of grid electricity or eating a high-meat diet) into their corresponding mass of CO₂e based on lifecycle analysis studies.
+              How do we know that riding a motorbike for 10 km produces a certain footprint? Carbon accounting relies on <strong>Emission Factors</strong>. These are standardized coefficients that convert activities (e.g., consuming 1 kWh of grid electricity or eating a high-meat diet) into their corresponding mass of CO2e based on lifecycle analysis studies.
             </p>
           </div>
         </div>
@@ -399,7 +399,7 @@
         </svg>
         <h3>Footprint Calculation Needed</h3>
         <p>Please navigate to the <strong>Assess</strong> page and complete the lifestyle questionnaire to view your personalized carbon emissions dashboard.</p>
-        <button class="btn btn-primary go-to-assess-btn" style="margin-top: 16px;">Go to Assessment Form</button>
+        <button class="btn btn-primary go-to-assess-btn placeholder-action">Go to Assessment Form</button>
       </div>
 
       <!-- Actual Dashboard Content -->
@@ -418,7 +418,7 @@
                         stroke-linecap="round"
                         transform="rotate(-90 90 90)"/>
               </svg>
-              <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; pointer-events: none;">
+              <div class="eco-score-center">
                 <span id="eco-score-number" class="eco-score-text-val">72</span>
                 <span class="eco-score-text-lbl">Eco Score</span>
               </div>
@@ -444,7 +444,7 @@
 
           <!-- Breakdown Card (Right) -->
           <div class="dashboard-card breakdown-card">
-            <h3>Emissions Breakdown (kg CO₂e / Month)</h3>
+            <h3>Emissions Breakdown (kg CO2e / Month)</h3>
             <div id="category-bars-container">
               <!-- Programmatically filled with category bars -->
             </div>
@@ -464,7 +464,7 @@
         </svg>
         <h3>Footprint Calculation Needed</h3>
         <p>Please complete your assessment first before testing simulated lifestyle changes.</p>
-        <button class="btn btn-primary go-to-assess-btn" style="margin-top: 16px;">Go to Assessment Form</button>
+        <button class="btn btn-primary go-to-assess-btn placeholder-action">Go to Assessment Form</button>
       </div>
 
       <!-- Actual Simulator -->
@@ -521,8 +521,8 @@
             </div>
 
             <div class="sim-btn-row">
-              <button class="btn btn-primary" id="sim-calculate-btn" style="flex-grow: 2;">Calculate Simulation</button>
-              <button class="btn btn-secondary" id="sim-reset-btn" style="flex-grow: 1;">Reset</button>
+              <button class="btn btn-primary sim-calculate-action" id="sim-calculate-btn">Calculate Simulation</button>
+              <button class="btn btn-secondary sim-reset-action" id="sim-reset-btn">Reset</button>
             </div>
           </div>
 
@@ -543,7 +543,7 @@
               <div class="sim-new-summary">
                 <div>
                   <h3>New Projected Total</h3>
-                  <p id="sim-new-monthly-total">0 kg CO₂e</p>
+                  <p id="sim-new-monthly-total">0 kg CO2e</p>
                 </div>
                 <div class="sim-new-summary-metrics">
                   <h3>Projected Eco Score</h3>
@@ -570,7 +570,7 @@
         </svg>
         <h3>Footprint Calculation Needed</h3>
         <p>Please complete your assessment first to receive customized, trackable green recommendations.</p>
-        <button class="btn btn-primary go-to-assess-btn" style="margin-top: 16px;">Go to Assessment Form</button>
+        <button class="btn btn-primary go-to-assess-btn placeholder-action">Go to Assessment Form</button>
       </div>
 
       <!-- Actual Actions Tracker -->
@@ -579,7 +579,7 @@
         <p class="section-subtitle">Terra has analyzed your emissions and selected 3 high-impact actions matched to your preferences.</p>
         
         <!-- Progress Bar Card -->
-        <div class="tracker-status-card" style="margin-bottom: 32px;">
+        <div class="tracker-status-card tracker-status-spaced">
           <div class="tracker-header">
             <span class="tracker-title">Weekly Commits Progress</span>
             <span id="tracker-progress-percentage">0%</span>
@@ -675,55 +675,55 @@
               <tr>
                 <td><strong>Electricity</strong></td>
                 <td>1 kWh consumed</td>
-                <td>0.7 kg CO₂e / kWh</td>
+                <td>0.7 kg CO2e / kWh</td>
                 <td>Divided by household members to allocate per-person impact.</td>
               </tr>
               <tr>
                 <td><strong>Transport (Car)</strong></td>
                 <td>1 km commuted</td>
-                <td>0.18 kg CO₂e / km</td>
+                <td>0.18 kg CO2e / km</td>
                 <td>Average combustion engine passenger vehicle.</td>
               </tr>
               <tr>
                 <td><strong>Transport (Bike)</strong></td>
                 <td>1 km commuted</td>
-                <td>0.08 kg CO₂e / km</td>
+                <td>0.08 kg CO2e / km</td>
                 <td>Commuter motorcycle or combustion scooter.</td>
               </tr>
               <tr>
                 <td><strong>Transport (Bus)</strong></td>
                 <td>1 km commuted</td>
-                <td>0.06 kg CO₂e / km</td>
+                <td>0.06 kg CO2e / km</td>
                 <td>Standard public transit diesel/electric bus passenger average.</td>
               </tr>
               <tr>
                 <td><strong>Transport (Train)</strong></td>
                 <td>1 km commuted</td>
-                <td>0.04 kg CO₂e / km</td>
+                <td>0.04 kg CO2e / km</td>
                 <td>Commuter rail transport systems.</td>
               </tr>
               <tr>
                 <td><strong>Food (Vegan)</strong></td>
                 <td>Monthly Diet</td>
-                <td>80 kg CO₂e / mo</td>
+                <td>80 kg CO2e / mo</td>
                 <td>Strictly plant-based organic/local distribution baseline.</td>
               </tr>
               <tr>
                 <td><strong>Food (Vegetarian)</strong></td>
                 <td>Monthly Diet</td>
-                <td>100 kg CO₂e / mo</td>
+                <td>100 kg CO2e / mo</td>
                 <td>Meatless diet, incorporating eggs, dairy products.</td>
               </tr>
               <tr>
                 <td><strong>Food (Mixed)</strong></td>
                 <td>Monthly Diet</td>
-                <td>150 kg CO₂e / mo</td>
+                <td>150 kg CO2e / mo</td>
                 <td>Omnivorous diet with moderate poultry and fish.</td>
               </tr>
               <tr>
                 <td><strong>Food (High Meat)</strong></td>
                 <td>Monthly Diet</td>
-                <td>220 kg CO₂e / mo</td>
+                <td>220 kg CO2e / mo</td>
                 <td>Frequent red meat intake (beef, lamb, pork).</td>
               </tr>
               <tr>
@@ -741,7 +741,7 @@
               <tr>
                 <td><strong>Flights</strong></td>
                 <td>1 flight taken (yearly)</td>
-                <td>250 kg CO₂e</td>
+                <td>250 kg CO2e</td>
                 <td>Short-to-medium-haul economy passenger flight average.</td>
               </tr>
             </tbody>
@@ -887,16 +887,21 @@
       <a href="#page-legal" class="nav-link">Privacy Policy</a> | 
       <a href="#page-legal" class="nav-link">Terms of Service</a>
     </p>
-    <p style="margin-top: 15px;">&copy; 2026 Carbon Companion AI. Built with care for a healthier planet.</p>
+    <p class="footer-copyright">&copy; 2026 Carbon Companion AI. Built with care for a healthier planet.</p>
   </footer>
 
   <!-- Scripts sequentially loaded -->
+  <script src="js/namespace.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/utils.js" defer></script>
   <script src="js/calculator.js" defer></script>
   <script src="js/storage.js" defer></script>
   <script src="js/assistant.js" defer></script>
-  <script src="js/ui.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/actions.js" defer></script>
+  <script src="js/chat.js" defer></script>
+  <script src="js/simulator.js" defer></script>
   <script src="js/script.js" defer></script>
 </body>
 </html>

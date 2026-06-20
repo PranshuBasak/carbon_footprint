@@ -37,7 +37,7 @@ The app uses a simplified activity × emission factor model.
 > **Demo Assumptions Notice:** The factors listed below are educational averages and simplified for demo purposes. A production application would utilize region-specific, verified databases (like those from DEFRA, EPA, or IPCC).
 
 ### Emission Factors Table
-| Category | Activity Metric | Factor (kg CO₂e) | Assumption Detail |
+| Category | Activity Metric | Factor (kg CO2e) | Assumption Detail |
 |---|---|---|---|
 | **Electricity** | Per kWh (monthly) | 0.7 kg / kWh | Divided by household size to find individual share |
 | **Transport** | Car (per km) | 0.18 kg / km | Average passenger car emissions |
@@ -89,12 +89,14 @@ The test runner validates:
 - Static accessibility checks for labels, heading order, and accessible-name alignment.
 
 The code is intentionally split by responsibility:
+- `js/namespace.js` creates the single `window.CarbonCompanion` namespace.
 - `js/data.js` keeps emission factors, actions, and assistant copy.
 - `js/calculator.js` contains pure footprint calculations.
 - `js/assistant.js` contains rule-based intent and reply logic.
 - `js/storage.js` isolates browser storage.
-- `js/ui.js` handles rendering.
-- `js/utils.js` centralizes formatting, numeric coercion, and safe text escaping.
+- `js/dashboard.js`, `js/actions.js`, and `js/chat.js` split rendering by feature.
+- `js/simulator.js` contains pure simulator math plus simulator rendering.
+- `js/utils.js` centralizes formatting, numeric coercion, and DOM helpers.
 
 ---
 
