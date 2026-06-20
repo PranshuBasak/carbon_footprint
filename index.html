@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carbon Companion AI - Your Climate Coach</title>
+  <meta name="description" content="Understand, track, and reduce your daily carbon footprint with your friendly climate coach, Terra. Static web application featuring calculators, personalized insights, and an action plan.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <a href="#page-home" class="brand nav-link" aria-label="Carbon Companion AI Home">
+        <!-- Logo SVG -->
+        <svg class="logo-svg" width="40" height="40" viewBox="0 0 48 48" role="img" aria-label="Carbon Companion logo">
+          <circle cx="24" cy="24" r="20" fill="#DFF7E8"/>
+          <path d="M12 25C18 18 26 18 36 24" fill="none" stroke="#2F80ED" stroke-width="3" stroke-linecap="round"/>
+          <path d="M17 32C23 27 29 27 36 31" fill="none" stroke="#1F8F4D" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="18" cy="22" r="2" fill="#1F2933"/>
+          <circle cx="30" cy="22" r="2" fill="#1F2933"/>
+          <path d="M20 29C22 31 26 31 28 29" fill="none" stroke="#1F2933" stroke-width="2" stroke-linecap="round"/>
+          <path d="M28 8C35 6 39 10 37 17C30 18 27 15 28 8Z" fill="#1F8F4D"/>
+        </svg>
+        <span>Carbon Companion AI</span>
+      </a>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="#page-home" class="nav-link active">Home</a></li>
+          <li><a href="#page-assess" class="nav-link">Assess</a></li>
+          <li><a href="#page-results" class="nav-link">Results</a></li>
+          <li><a href="#page-simulator" class="nav-link">Simulator</a></li>
+          <li><a href="#page-actions" class="nav-link">Actions</a></li>
+          <li><a href="#page-companion" class="nav-link">Companion</a></li>
+          <li><a href="#page-methodology" class="nav-link">Methodology</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    
+    <!-- PAGE 1: HOME/LANDING -->
+    <div class="page-container" id="page-home">
+      <!-- Hero Section -->
+      <section class="hero" id="hero-section" style="margin-bottom: 40px;">
+        <div class="hero-content">
+          <h1>Meet Terra, Your Climate Coach</h1>
+          <p class="hero-subtitle">
+            Understand your lifestyle carbon footprint in minutes. Get personalized actions from your AI companion. Runs entirely in your browser with zero tracking.
+          </p>
+          <div class="hero-ctas">
+            <button class="btn btn-primary" id="hero-start-cta">Start Assessment</button>
+            <button class="btn btn-secondary" id="hero-demo-cta">Load Demo Profile</button>
+          </div>
+          <div class="hero-bullets">
+            <span>No login required</span>
+            <span>No personal data sent to servers</span>
+            <span>Fully keyboard and screen-reader accessible</span>
+          </div>
+        </div>
+        <div class="hero-graphic">
+          <!-- AI Companion Graphic -->
+          <svg width="220" height="220" viewBox="0 0 96 96" role="img" aria-label="AI climate companion avatar">
+            <circle cx="48" cy="48" r="42" fill="#EAFBF0"/>
+            <rect x="24" y="30" width="48" height="38" rx="18" fill="#FFFFFF" stroke="#1F8F4D" stroke-width="3"/>
+            <circle cx="39" cy="48" r="4" fill="#1F2933"/>
+            <circle cx="57" cy="48" r="4" fill="#1F2933"/>
+            <path d="M39 58C44 62 52 62 57 58" fill="none" stroke="#1F2933" stroke-width="3" stroke-linecap="round"/>
+            <path d="M58 18C68 15 75 21 73 31C63 32 57 27 58 18Z" fill="#1F8F4D"/>
+            <circle cx="72" cy="72" r="11" fill="#F2C94C"/>
+            <path d="M67 72L71 76L78 68" fill="none" stroke="#1F2933" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Feature Cards Section -->
+      <section class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="9" y1="9" x2="15" y2="9"></line>
+              <line x1="9" y1="13" x2="15" y2="13"></line>
+              <line x1="9" y1="17" x2="15" y2="17"></line>
+            </svg>
+          </div>
+          <h3>Calculate</h3>
+          <p>Answer a few lifestyle questions regarding home energy, transport, and diet to calculate your educational score.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12h22"></path>
+              <path d="M12 2v20"></path>
+              <circle cx="12" cy="12" r="10"></circle>
+            </svg>
+          </div>
+          <h3>Understand</h3>
+          <p>Instantly discover which aspect of your day-to-day life constitutes your biggest footprint contributor.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <h3>Reduce</h3>
+          <p>Commit to personalized actions, track progress locally, and simulate improvements using What-If parameters.</p>
+        </div>
+      </section>
+
+      <!-- SECTION 1: THE CLIMATE CONCERN & MISSION -->
+      <section class="home-info-section" aria-labelledby="concern-title">
+        <div class="info-card highlight-card">
+          <h2 id="concern-title" class="info-section-title">The Climate Challenge & Our Purpose</h2>
+          <p class="info-text">
+            Human activities release billions of tons of greenhouse gases into the atmosphere every year, trapping heat and driving global climate change. While systemic industry changes are crucial, individual choices collectively shape demand.
+          </p>
+          <p class="info-text">
+            <strong>Carbon Companion AI</strong> was created to demystify individual environmental impact. Our mission is to provide an accessible, educational tool that helps you trace where your daily habits intersect with carbon emissions. By doing this locally—with zero trackers and zero data transmission—we put control back in your hands.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 2: SCIENCE DEEP DIVE -->
+      <section class="home-info-section" aria-labelledby="science-title">
+        <h2 id="science-title" class="info-section-title centered">What is a Carbon Footprint?</h2>
+        <p class="info-subtitle centered">Understanding the science, metrics, and math behind emissions accounting.</p>
+        
+        <div class="science-grid">
+          <div class="science-card">
+            <div class="science-icon-wrapper">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0z"></path>
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+            </div>
+            <h4>Carbon Footprint</h4>
+            <p>
+              A carbon footprint represents the total volume of greenhouse gases (GHGs)—such as carbon dioxide, methane, and nitrous oxide—emitted directly or indirectly by an individual, household, event, or product. It is traditionally quantified in weight (kilograms or metric tons) of carbon dioxide equivalents.
+            </p>
+          </div>
+
+          <div class="science-card">
+            <div class="science-icon-wrapper">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <circle cx="6" cy="12" r="2"></circle>
+                <circle cx="18" cy="12" r="2"></circle>
+                <line x1="8" y1="12" x2="9" y2="12"></line>
+                <line x1="15" y1="12" x2="16" y2="12"></line>
+              </svg>
+            </div>
+            <h4>CO₂e (Carbon Dioxide Equivalent)</h4>
+            <p>
+              Not all greenhouse gases are created equal. Methane traps around 28 times more heat than carbon dioxide over 100 years. To simplify tracking, scientists use <strong>CO₂e</strong> as a universal unit of measurement. It standardizes the warming impact of various gases into the equivalent mass of CO₂ required to cause the same greenhouse effect.
+            </p>
+          </div>
+
+          <div class="science-card">
+            <div class="science-icon-wrapper">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                <line x1="9" y1="9" x2="15" y2="9"></line>
+                <line x1="9" y1="13" x2="15" y2="13"></line>
+                <line x1="9" y1="17" x2="15" y2="17"></line>
+              </svg>
+            </div>
+            <h4>Emission Factors</h4>
+            <p>
+              How do we know that riding a motorbike for 10 km produces a certain footprint? Carbon accounting relies on <strong>Emission Factors</strong>. These are standardized coefficients that convert activities (e.g., consuming 1 kWh of grid electricity or eating a high-meat diet) into their corresponding mass of CO₂e based on lifecycle analysis studies.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: KEY GLOSSARY -->
+      <section class="home-info-section" aria-labelledby="glossary-title">
+        <h2 id="glossary-title" class="info-section-title centered">Key Concept Glossary</h2>
+        <p class="info-subtitle centered">Core terms used throughout our simulator and coach discussions.</p>
+
+        <div class="glossary-grid">
+          <div class="glossary-card">
+            <h4>Emission Scopes (Scopes 1, 2, & 3)</h4>
+            <p>
+              Emissions are grouped into three categories to prevent double counting:
+            </p>
+            <ul>
+              <li><strong>Scope 1 (Direct):</strong> Emissions originating directly from sources you own or control (e.g., gasoline combusted inside your car's engine).</li>
+              <li><strong>Scope 2 (Indirect):</strong> Emissions from electricity, heating, or cooling you purchase and consume (e.g., fossil fuels burned at a power station to supply your home grid).</li>
+              <li><strong>Scope 3 (Supply Chain):</strong> All other indirect emissions occurring along the value chain of things you buy, use, and discard (e.g., agricultural footprint of food, manufacturing of fashion products).</li>
+            </ul>
+          </div>
+
+          <div class="glossary-card">
+            <h4>Eco Score</h4>
+            <p>
+              Your <strong>Eco Score</strong> is an index rating from 0 to 100 designed to measure how sustainable your baseline footprint is compared to international climate targets. A score of 100 represents a highly sustainable, low-carbon lifestyle aligned with keeping global warming below the critical 1.5°C threshold.
+            </p>
+          </div>
+
+          <div class="glossary-card">
+            <h4>Mitigation vs. Offsetting</h4>
+            <p>
+              <strong>Mitigation</strong> means actively reducing or preventing emissions at their source—like choosing to bike instead of drive, or lowering heating use. <strong>Offsetting</strong> involves compensating for emissions by funding external projects that absorb carbon (e.g., tree planting). Direct mitigation is always preferred because it prevents carbon from entering the atmosphere in the first place.
+            </p>
+          </div>
+
+          <div class="glossary-card">
+            <h4>What-If Simulation</h4>
+            <p>
+              A predictive tool that models hypothetical reductions (e.g., "What if I cut down shopping by 30%?"). This helps you identify the most efficient lifestyle modifications before committing to them, maximizing carbon reduction impact.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: CALL TO ACTION -->
+      <section class="home-cta-section" aria-labelledby="cta-title">
+        <div class="cta-banner">
+          <h2 id="cta-title" class="cta-banner-title">Take the First Step</h2>
+          <p class="cta-banner-text">
+            Understanding your environmental footprint is the foundation of sustainable change. Complete the quick 3-minute lifestyle assessment to see your results, simulate what-if savings, and build your personalized action plan with Terra.
+          </p>
+          <a href="#page-assess" class="cta-btn nav-link" role="button">Start My Assessment</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE 2: ASSESSMENT FORM -->
+    <div class="page-container hidden" id="page-assess">
+      <section class="form-card">
+        <h2 class="section-title">Lifestyle Assessment</h2>
+        <p class="section-subtitle">Fill in the fields below to establish your carbon footprint baseline. All answers remain local.</p>
+        
+        <form id="assessment-form" novalidate>
+          <div class="form-grid">
+            
+            <!-- Home Energy Fieldset -->
+            <fieldset class="form-group-section">
+              <legend>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                </svg>
+                Home Energy
+              </legend>
+              <div class="form-inputs-grid">
+                <div class="input-wrapper">
+                  <label for="householdSize">Household Size (people)</label>
+                  <input id="householdSize" type="number" min="1" step="1" value="1" required>
+                  <p class="hint">Utility power totals are divided by household size.</p>
+                </div>
+                <div class="input-wrapper">
+                  <label for="electricityKwh">Monthly Electricity Usage (kWh)</label>
+                  <input id="electricityKwh" type="number" min="0" step="10" value="150" required>
+                  <p class="hint">Check your monthly utility bill for reference.</p>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Transportation Fieldset -->
+            <fieldset class="form-group-section">
+              <legend>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="1" y="3" width="15" height="13" rx="2" ry="2"></rect>
+                  <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                  <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                  <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                </svg>
+                Travel & Transportation
+              </legend>
+              <div class="form-inputs-grid">
+                <div class="input-wrapper">
+                  <label for="commuteMode">Primary Commute Mode</label>
+                  <select id="commuteMode" required>
+                    <option value="walk">Walk / Cycle</option>
+                    <option value="bike">Motorbike / Scooter</option>
+                    <option value="car">Gasoline / Diesel Car</option>
+                    <option value="bus">Public Bus</option>
+                    <option value="train">Commuter Train</option>
+                  </select>
+                  <p class="hint">Method used for most weekly commutes.</p>
+                </div>
+                <div class="input-wrapper">
+                  <label for="weeklyCommuteKm">Weekly Commute Distance (km)</label>
+                  <input id="weeklyCommuteKm" type="number" min="0" step="5" value="50" required>
+                  <p class="hint">Total distance traveled to/from work, school, or shops.</p>
+                </div>
+                <div class="input-wrapper">
+                  <label for="flightsPerYear">Flights Taken Per Year</label>
+                  <input id="flightsPerYear" type="number" min="0" step="1" value="0" required>
+                  <p class="hint">Include average round-trips for leisure or business.</p>
+                </div>
+                <div class="input-wrapper">
+                  <label for="country">Country of Residence</label>
+                  <select id="country" required>
+                    <option value="India">India</option>
+                    <option value="United States">United States</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Germany">Germany</option>
+                    <option value="Brazil">Brazil</option>
+                    <option value="Australia">Australia</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <p class="hint">Used for reporting reference details.</p>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Lifestyle Fieldset -->
+            <fieldset class="form-group-section">
+              <legend>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                Diet & Consumption
+              </legend>
+              <div class="form-inputs-grid">
+                <div class="input-wrapper">
+                  <label for="dietType">Diet Type</label>
+                  <select id="dietType" required>
+                    <option value="mixed">Mixed Diet (Regular Meat/Veg)</option>
+                    <option value="highMeat">High Meat (Heavy Beef/Lamb)</option>
+                    <option value="vegetarian">Vegetarian (No meat/fish)</option>
+                    <option value="vegan">Vegan (100% plant-based)</option>
+                  </select>
+                  <p class="hint">Reflects agriculture and transit food footprint.</p>
+                </div>
+                <div class="input-wrapper">
+                  <label for="recyclingHabit">Recycling Habit</label>
+                  <select id="recyclingHabit" required>
+                    <option value="medium">Medium (Sort some waste)</option>
+                    <option value="low">Low (Throw everything in trash)</option>
+                    <option value="high">High (Compost and full recycling)</option>
+                  </select>
+                  <p class="hint">Reduces decomposition landfill methane emissions.</p>
+                </div>
+                <div class="input-wrapper">
+                  <label for="shoppingFrequency">Shopping Frequency</label>
+                  <select id="shoppingFrequency" required>
+                    <option value="medium">Medium (Regular purchases)</option>
+                    <option value="low">Low (Only replacement goods)</option>
+                    <option value="high">High (Regular electronics & fashion)</option>
+                  </select>
+                  <p class="hint">Reflects upstream manufacturing & shipping impact.</p>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Preferences Fieldset -->
+            <fieldset class="form-group-section">
+              <legend>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                Action Preferences
+              </legend>
+              <div class="form-inputs-grid">
+                <div class="input-wrapper">
+                  <label for="prefBudget">Preferred Budget</label>
+                  <select id="prefBudget">
+                    <option value="low">Low Budget / Free actions first</option>
+                    <option value="any">Any cost actions</option>
+                  </select>
+                </div>
+                <div class="input-wrapper">
+                  <label for="prefEffort">Preferred Effort</label>
+                  <select id="prefEffort">
+                    <option value="easy">Easy / Low effort actions first</option>
+                    <option value="medium">Medium / High effort actions</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+          </div>
+          <div class="form-submit-row">
+            <button type="submit" class="btn btn-primary">Calculate Carbon Footprint</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- PAGE 3: RESULTS DASHBOARD -->
+    <div class="page-container hidden" id="page-results">
+      <!-- Placeholder notice if no results -->
+      <div id="results-placeholder" class="placeholder-card">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <h3>Footprint Calculation Needed</h3>
+        <p>Please navigate to the <strong>Assess</strong> page and complete the lifestyle questionnaire to view your personalized carbon emissions dashboard.</p>
+        <button class="btn btn-primary go-to-assess-btn" style="margin-top: 16px;">Go to Assessment Form</button>
+      </div>
+
+      <!-- Actual Dashboard Content -->
+      <div id="results-dashboard-actual" class="hidden">
+        <h2 class="section-title">Your Results Dashboard</h2>
+        <p class="section-subtitle">Here is the breakdown of your lifestyle's environmental impact based on your choices.</p>
+        
+        <div class="dashboard-grid">
+          <!-- Score Card (Left) -->
+          <div class="dashboard-card eco-score-card">
+            <h3>Your Eco Score</h3>
+            <div class="eco-score-svg-wrapper">
+              <svg width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="Carbon footprint score chart">
+                <circle class="eco-score-circle-bg" cx="90" cy="90" r="70" fill="none" stroke-width="16"/>
+                <circle class="eco-score-circle-fill" id="eco-score-ring" cx="90" cy="90" r="70" fill="none" stroke-width="16"
+                        stroke-linecap="round"
+                        transform="rotate(-90 90 90)"/>
+              </svg>
+              <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; pointer-events: none;">
+                <span id="eco-score-number" class="eco-score-text-val">72</span>
+                <span class="eco-score-text-lbl">Eco Score</span>
+              </div>
+            </div>
+            <h4 id="eco-score-label">Good</h4>
+            <p id="eco-score-desc">Loading score details...</p>
+
+            <div class="footprint-summary-grid">
+              <div class="summary-stat-box">
+                <span>Monthly Carbon</span>
+                <h4 id="total-monthly-value">0 kg</h4>
+              </div>
+              <div class="summary-stat-box">
+                <span>Yearly Carbon</span>
+                <h4 id="total-yearly-value">0 kg</h4>
+              </div>
+              <div class="summary-stat-box biggest-contributor-box" id="insight-card">
+                <span>Highest Contributor</span>
+                <h4><span id="biggest-contributor-name" class="highlight-category">None</span></h4>
+              </div>
+            </div>
+          </div>
+
+          <!-- Breakdown Card (Right) -->
+          <div class="dashboard-card breakdown-card">
+            <h3>Emissions Breakdown (kg CO₂e / Month)</h3>
+            <div id="category-bars-container">
+              <!-- Programmatically filled with category bars -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 4: WHAT-IF SIMULATOR -->
+    <div class="page-container hidden" id="page-simulator">
+      <!-- Placeholder notice if no results -->
+      <div id="simulator-placeholder" class="placeholder-card">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <h3>Footprint Calculation Needed</h3>
+        <p>Please complete your assessment first before testing simulated lifestyle changes.</p>
+        <button class="btn btn-primary go-to-assess-btn" style="margin-top: 16px;">Go to Assessment Form</button>
+      </div>
+
+      <!-- Actual Simulator -->
+      <div id="simulator-actual" class="hidden">
+        <h2 class="section-title">What-If Simulator</h2>
+        <p class="section-subtitle">Adjust the inputs below and click <strong>Calculate Simulation</strong> to see potential footprint savings.</p>
+        
+        <div class="simulator-layout">
+          <!-- Controls (Left) -->
+          <div class="simulator-controls">
+            <div class="sim-group">
+              <div class="sim-label-row">
+                <label for="sim-electricity">Reduce electricity usage by:</label>
+                <span id="sim-electricity-val">0%</span>
+              </div>
+              <input type="range" id="sim-electricity" min="0" max="30" step="5" value="0">
+            </div>
+
+            <div class="sim-group">
+              <div class="sim-label-row">
+                <label for="sim-commute">Reduce car/bike commutes by:</label>
+              </div>
+              <select id="sim-commute" class="sim-input-control">
+                <option value="0">Keep current commutes</option>
+                <option value="1">1 Day less per week (saves 14%)</option>
+                <option value="2">2 Days less per week (saves 28%)</option>
+                <option value="3">3 Days less per week (saves 43%)</option>
+                <option value="5">5 Days less per week (saves 71%)</option>
+              </select>
+            </div>
+
+            <div class="sim-group">
+              <div class="sim-label-row">
+                <label for="sim-diet">Shift diet type to:</label>
+              </div>
+              <select id="sim-diet" class="sim-input-control">
+                <option value="current">Keep current diet</option>
+                <option value="vegan">Vegan Diet (100% Plants)</option>
+                <option value="vegetarian">Vegetarian Diet</option>
+                <option value="mixed">Mixed Diet (Regular meat/veg)</option>
+              </select>
+            </div>
+
+            <div class="sim-group">
+              <div class="sim-label-row">
+                <label for="sim-shopping">Reduce shopping consumption by:</label>
+              </div>
+              <select id="sim-shopping" class="sim-input-control">
+                <option value="0">Keep current frequency</option>
+                <option value="15">Low reduction (15%)</option>
+                <option value="30">Medium reduction (30%)</option>
+                <option value="50">High reduction (50%)</option>
+              </select>
+            </div>
+
+            <div class="sim-btn-row">
+              <button class="btn btn-primary" id="sim-calculate-btn" style="flex-grow: 2;">Calculate Simulation</button>
+              <button class="btn btn-secondary" id="sim-reset-btn" style="flex-grow: 1;">Reset</button>
+            </div>
+          </div>
+
+          <!-- Results Display (Right) -->
+          <div class="simulator-results">
+            <div id="simulator-results-wrap">
+              <div class="sim-metric-grid">
+                <div class="sim-metric-box sim-savings-box">
+                  <span>Monthly Savings</span>
+                  <h4 id="sim-monthly-saved">0 kg</h4>
+                </div>
+                <div class="sim-metric-box sim-savings-box">
+                  <span>Yearly Savings</span>
+                  <h4 id="sim-yearly-saved">0 kg</h4>
+                </div>
+              </div>
+
+              <div class="sim-new-summary">
+                <div>
+                  <h5>New Projected Total</h5>
+                  <p id="sim-new-monthly-total">0 kg CO₂e</p>
+                </div>
+                <div class="sim-new-summary-metrics">
+                  <h5>Projected Eco Score</h5>
+                  <p id="sim-new-score" class="sim-score-value">0 / 100</p>
+                </div>
+              </div>
+
+              <!-- SVG Comparison bar chart container -->
+              <div id="sim-comparative-chart"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 5: ACTION PLAN & TRACKER -->
+    <div class="page-container hidden" id="page-actions">
+      <!-- Placeholder notice if no results -->
+      <div id="actions-placeholder" class="placeholder-card">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <h3>Footprint Calculation Needed</h3>
+        <p>Please complete your assessment first to receive customized, trackable green recommendations.</p>
+        <button class="btn btn-primary go-to-assess-btn" style="margin-top: 16px;">Go to Assessment Form</button>
+      </div>
+
+      <!-- Actual Actions Tracker -->
+      <div id="actions-actual" class="hidden">
+        <h2 class="section-title">Your Custom Action Plan</h2>
+        <p class="section-subtitle">Terra has analyzed your emissions and selected 3 high-impact actions matched to your preferences.</p>
+        
+        <!-- Progress Bar Card -->
+        <div class="tracker-status-card" style="margin-bottom: 32px;">
+          <div class="tracker-header">
+            <span class="tracker-title">Weekly Commits Progress</span>
+            <span id="tracker-progress-percentage">0%</span>
+          </div>
+          <div class="tracker-progress-bar-track">
+            <div class="tracker-progress-bar-fill" id="tracker-progress-fill"></div>
+          </div>
+          <p id="tracker-status-text">Complete your assessment to unlock suggestions!</p>
+        </div>
+
+        <!-- Action Cards -->
+        <div class="action-cards-grid" id="action-cards-container">
+          <!-- Filled dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 6: COMPANION FULL-PAGE CHAT -->
+    <div class="page-container hidden" id="page-companion">
+      <h2 class="section-title">Climate Coach Terra</h2>
+      <p class="section-subtitle">Discuss your results, ask questions, or layout a personalized reduction roadmap.</p>
+      
+      <div class="chat-layout">
+        <!-- Sidebar Quick Prompts (Left) -->
+        <div class="chat-sidebar">
+          <div class="chat-sidebar-intro">
+            <!-- Circular avatar bot SVG -->
+            <svg class="companion-avatar" width="64" height="64" viewBox="0 0 96 96" role="img" aria-label="AI climate companion avatar">
+              <circle cx="48" cy="48" r="42" fill="#EAFBF0"/>
+              <rect x="24" y="30" width="48" height="38" rx="18" fill="#FFFFFF" stroke="#1F8F4D" stroke-width="3"/>
+              <circle cx="39" cy="48" r="4" fill="#1F2933"/>
+              <circle cx="57" cy="48" r="4" fill="#1F2933"/>
+              <path d="M39 58C44 62 52 62 57 58" fill="none" stroke="#1F2933" stroke-width="3" stroke-linecap="round"/>
+              <path d="M58 18C68 15 75 21 73 31C63 32 57 27 58 18Z" fill="#1F8F4D"/>
+              <circle cx="72" cy="72" r="11" fill="#F2C94C"/>
+              <path d="M67 72L71 76L78 68" fill="none" stroke="#1F2933" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3>Ask Terra</h3>
+            <p>Select a quick prompt or type your custom message below.</p>
+          </div>
+          <div class="quick-prompts-list">
+            <button class="quick-prompt-btn" data-query="Why is my footprint high?">Why is my footprint high?</button>
+            <button class="quick-prompt-btn" data-query="What should I reduce first?">What should I reduce first?</button>
+            <button class="quick-prompt-btn" data-query="Give me free actions">Give me free actions</button>
+            <button class="quick-prompt-btn" data-query="Make a 7-day plan">Make a 7-day plan</button>
+          </div>
+        </div>
+
+        <!-- Chat Console (Right) -->
+        <div class="chat-main">
+          <div id="full-chat-history" class="chat-history-container" role="log" aria-live="polite">
+            <!-- Messages populated dynamically -->
+          </div>
+          <div class="chat-input-row">
+            <form id="full-chat-form" class="chat-form-element">
+              <label for="full-chat-input" class="sr-only">Type a message or question for Terra...</label>
+              <input type="text" id="full-chat-input" class="chat-text-input" placeholder="Type a message or question for Terra..." aria-label="Chat message field" required autocomplete="off">
+              <button type="submit" class="chat-send-btn" aria-label="Send message">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 7: METHODOLOGY -->
+    <div class="page-container hidden" id="page-methodology">
+      <section class="methodology-card">
+        <h2 class="section-title">Methodology & Assumptions</h2>
+        <p class="section-subtitle">We believe in transparent, evidence-supported estimations. Here is how your footprint is calculated.</p>
+        
+        <div class="methodology-intro">
+          <p>
+            This application provides educational carbon estimates based on simplified activity data multiplied by standard emission factors. In real carbon accounting, footprints are highly localized and rely on details like the exact fuel mix of your energy provider and vehicle engine specs.
+          </p>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="factor-table">
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Activity Parameter</th>
+                <th scope="col">Emission Factor</th>
+                <th scope="col">Educational Assumptions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Electricity</strong></td>
+                <td>1 kWh consumed</td>
+                <td>0.7 kg CO₂e / kWh</td>
+                <td>Divided by household members to allocate per-person impact.</td>
+              </tr>
+              <tr>
+                <td><strong>Transport (Car)</strong></td>
+                <td>1 km commuted</td>
+                <td>0.18 kg CO₂e / km</td>
+                <td>Average combustion engine passenger vehicle.</td>
+              </tr>
+              <tr>
+                <td><strong>Transport (Bike)</strong></td>
+                <td>1 km commuted</td>
+                <td>0.08 kg CO₂e / km</td>
+                <td>Commuter motorcycle or combustion scooter.</td>
+              </tr>
+              <tr>
+                <td><strong>Transport (Bus)</strong></td>
+                <td>1 km commuted</td>
+                <td>0.06 kg CO₂e / km</td>
+                <td>Standard public transit diesel/electric bus passenger average.</td>
+              </tr>
+              <tr>
+                <td><strong>Transport (Train)</strong></td>
+                <td>1 km commuted</td>
+                <td>0.04 kg CO₂e / km</td>
+                <td>Commuter rail transport systems.</td>
+              </tr>
+              <tr>
+                <td><strong>Food (Vegan)</strong></td>
+                <td>Monthly Diet</td>
+                <td>80 kg CO₂e / mo</td>
+                <td>Strictly plant-based organic/local distribution baseline.</td>
+              </tr>
+              <tr>
+                <td><strong>Food (Vegetarian)</strong></td>
+                <td>Monthly Diet</td>
+                <td>100 kg CO₂e / mo</td>
+                <td>Meatless diet, incorporating eggs, dairy products.</td>
+              </tr>
+              <tr>
+                <td><strong>Food (Mixed)</strong></td>
+                <td>Monthly Diet</td>
+                <td>150 kg CO₂e / mo</td>
+                <td>Omnivorous diet with moderate poultry and fish.</td>
+              </tr>
+              <tr>
+                <td><strong>Food (High Meat)</strong></td>
+                <td>Monthly Diet</td>
+                <td>220 kg CO₂e / mo</td>
+                <td>Frequent red meat intake (beef, lamb, pork).</td>
+              </tr>
+              <tr>
+                <td><strong>Waste Disposal</strong></td>
+                <td>Monthly habit</td>
+                <td>Low recycling: 30 kg<br>Medium: 18 kg<br>High: 10 kg</td>
+                <td>Landfill methane output from decaying unsorted garbage vs organic composting and recycling.</td>
+              </tr>
+              <tr>
+                <td><strong>Shopping</strong></td>
+                <td>Monthly frequency</td>
+                <td>Low shopping: 20 kg<br>Medium: 45 kg<br>High: 90 kg</td>
+                <td>Upstream manufacturing, packaging materials, and freight transport emissions.</td>
+              </tr>
+              <tr>
+                <td><strong>Flights</strong></td>
+                <td>1 flight taken (yearly)</td>
+                <td>250 kg CO₂e</td>
+                <td>Short-to-medium-haul economy passenger flight average.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="methodology-notes">
+          <div>
+            <h4>Why these numbers?</h4>
+            <p>
+              The values correspond to global educational averages compiled from resources like the US EPA (Environmental Protection Agency) and DEFRA (Department for Environment, Food & Rural Affairs).
+            </p>
+          </div>
+          <div>
+            <h4>Scope Boundaries</h4>
+            <p>
+              Our assessment evaluates direct scope 1 emissions (personal fuel combustion in vehicles), scope 2 emissions (purchased household electricity), and simplified scope 3 emissions (indirect food lifecycle, waste decomposition, and consumer purchase manufacturing).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reset App Data Option -->
+      <div class="reset-data-container">
+        <button class="btn-reset" id="reset-data-btn">Reset All Application Data</button>
+      </div>
+    </div>
+
+    <!-- PAGE 8: PRIVACY POLICY & TERMS OF SERVICE -->
+    <div class="page-container hidden" id="page-legal">
+      <section class="legal-card">
+        <h2 class="section-title">Privacy Policy & Terms of Service</h2>
+        <p class="section-subtitle">Learn more about how your data is handled and the guidelines for using Carbon Companion AI.</p>
+
+        <div class="legal-grid">
+          <!-- Privacy Policy Section -->
+          <div class="legal-section">
+            <h3>Privacy Policy</h3>
+            <p>Your privacy is our utmost priority. Because Carbon Companion AI is designed as a fully client-side application, it operates under the following strict privacy principles:</p>
+            <ul>
+              <li><strong>Zero Data Transmission:</strong> None of your inputs, carbon footprint calculation results, or lifestyle preferences are ever transmitted to external servers. All processing is done locally in your browser.</li>
+              <li><strong>Local Storage Usage:</strong> The application uses your browser's local storage (<code>localStorage</code>) strictly to save your profile inputs and active checklists so that your progress is preserved when you close or refresh the page.</li>
+              <li><strong>Complete Control:</strong> You can purge all saved profile data, calculations, and simulator history instantly by clicking the "Reset All Application Data" button.</li>
+              <li><strong>No Analytics or Tracking:</strong> We do not deploy cookies, tracking pixels, or third-party advertising identifiers.</li>
+            </ul>
+          </div>
+
+          <!-- Terms of Service Section -->
+          <div class="legal-section">
+            <h3>Terms of Service</h3>
+            <p>By using Carbon Companion AI, you agree to the following terms:</p>
+            <ul>
+              <li><strong>Educational and Informational Tool:</strong> This application calculates educational carbon estimates using simplified activity factors. It is intended for general climate awareness and should not be used as a scientific or regulatory auditing tool.</li>
+              <li><strong>Local Use and Open Source:</strong> The software is provided "as is", without any warranties of any kind. You are permitted to download, audit, run, and modify this application locally for personal, non-commercial purposes.</li>
+              <li><strong>Limitation of Liability:</strong> Under no circumstances shall the creator be liable for any discrepancies in calculations, or decisions made based on suggestions generated by the application.</li>
+            </ul>
+            
+            <div class="creator-details">
+              <p><strong>Developed by:</strong> Pranshu Basak</p>
+              <p>
+                <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/pranshubasak/" target="_blank" rel="noopener noreferrer">pranshubasak</a>
+              </p>
+              <p>
+                <strong>GitHub:</strong> <a href="https://github.com/PranshuBasak" target="_blank" rel="noopener noreferrer">PranshuBasak</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Persistent Site-Wide Floating Chat Popup Window -->
+  <div id="floating-chat-container" class="floating-chat-container">
+    <button id="chat-launcher-btn" class="chat-launcher-btn" aria-label="Toggle chat bubble with Terra">
+      <svg class="companion-avatar-mini" width="32" height="32" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+        <circle cx="48" cy="48" r="42" fill="#EAFBF0"/>
+        <rect x="24" y="30" width="48" height="38" rx="18" fill="#FFFFFF" stroke="#1F8F4D" stroke-width="3"/>
+        <circle cx="39" cy="48" r="4" fill="#1F2933"/>
+        <circle cx="57" cy="48" r="4" fill="#1F2933"/>
+        <path d="M39 58C44 62 52 62 57 58" fill="none" stroke="#1F2933" stroke-width="3" stroke-linecap="round"/>
+        <path d="M58 18C68 15 75 21 73 31C63 32 57 27 58 18Z" fill="#1F8F4D"/>
+      </svg>
+      <span>Coach Terra</span>
+    </button>
+
+    <div id="floating-chat-window" class="chat-popup-card hidden">
+      <div class="chat-popup-header">
+        <div class="chat-popup-brand">
+          <svg width="28" height="28" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <circle cx="48" cy="48" r="42" fill="#EAFBF0"/>
+            <rect x="24" y="30" width="48" height="38" rx="18" fill="#FFFFFF" stroke="#1F8F4D" stroke-width="3"/>
+            <circle cx="39" cy="48" r="4" fill="#1F2933"/>
+            <circle cx="57" cy="48" r="4" fill="#1F2933"/>
+            <path d="M39 58C44 62 52 62 57 58" fill="none" stroke="#1F2933" stroke-width="3" stroke-linecap="round"/>
+            <path d="M58 18C68 15 75 21 73 31C63 32 57 27 58 18Z" fill="#1F8F4D"/>
+          </svg>
+          <div>
+            <h4>Terra</h4>
+            <span class="online-status">Climate Coach</span>
+          </div>
+        </div>
+        <button id="chat-close-btn" class="chat-close-btn" aria-label="Close chat window">✕</button>
+      </div>
+
+      <div class="chat-popup-body">
+        <div class="chat-popup-quick-prompts">
+          <button class="quick-prompt-btn-mini" data-query="Why is my footprint high?">Why high?</button>
+          <button class="quick-prompt-btn-mini" data-query="What should I reduce first?">Reduce first</button>
+          <button class="quick-prompt-btn-mini" data-query="Give me free actions">Free actions</button>
+          <button class="quick-prompt-btn-mini" data-query="Make a 7-day plan">7-day plan</button>
+        </div>
+        <div id="popup-chat-history" class="chat-history-container" role="log" aria-live="polite">
+          <!-- Messages loaded here -->
+        </div>
+      </div>
+
+      <div class="chat-popup-footer">
+        <form id="popup-chat-form" class="chat-form-element">
+          <label for="popup-chat-input" class="sr-only">Type a message...</label>
+          <input type="text" id="popup-chat-input" class="chat-text-input" placeholder="Type a message..." aria-label="Chat input message" required autocomplete="off">
+          <button type="submit" class="chat-send-btn" aria-label="Send message">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>
+      Carbon Companion AI is a fully browser-based education tool. No data leaves your machine.
+    </p>
+    <p class="privacy-notice">
+      Your data stays in your browser. This demo does not send your lifestyle inputs to any server.
+    </p>
+    <p class="footer-links">
+      <a href="#page-legal" class="nav-link">Privacy Policy</a> | 
+      <a href="#page-legal" class="nav-link">Terms of Service</a>
+    </p>
+    <p style="margin-top: 15px;">&copy; 2026 Carbon Companion AI. Built with care for a healthier planet.</p>
+  </footer>
+
+  <!-- Scripts sequentially loaded -->
+  <script src="js/data.js" defer></script>
+  <script src="js/calculator.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/assistant.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
