@@ -8,8 +8,8 @@
 :root {
   --color-bg: #f6fbf7;
   --color-surface: #ffffff;
-  --color-primary: #1f8f4d;
-  --color-primary-dark: #146c39;
+  --color-primary: #146c39;
+  --color-primary-dark: #0f5a30;
   --color-secondary: #2f80ed;
   --color-warning: #f2c94c;
   --color-danger: #eb5757;
@@ -997,8 +997,9 @@ input[type="range"]::-webkit-slider-thumb:hover {
   color: var(--color-muted);
 }
 
-.sim-metric-box h4 {
+.sim-metric-value {
   font-size: 1.5rem;
+  font-weight: 700;
   color: var(--color-primary-dark);
   margin-top: 4px;
 }
@@ -1019,7 +1020,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
   align-items: center;
 }
 
-.sim-new-summary h5 {
+.sim-new-summary h3 {
   font-size: 0.95rem;
   color: var(--color-muted);
 }
@@ -1641,7 +1642,7 @@ footer p {
 
 .privacy-notice {
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
 }
 
 .footer-links {
@@ -1899,5 +1900,3 @@ footer p {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
   background-color: #f6fbf7 !important;
 }
-
-

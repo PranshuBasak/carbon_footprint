@@ -91,7 +91,7 @@ window.generateAssistantReply = function(message, profile, result) {
 window.explainFootprint = function(result) {
   const highest = result.highestCategory;
   const highestEmissions = result.categories[highest];
-  const percent = Math.round((highestEmissions / result.totalMonthlyKg) * 100);
+  const percent = window.calculatePercent(highestEmissions, result.totalMonthlyKg);
 
   return `### Detailed Footprint Analysis
   
@@ -147,7 +147,7 @@ window.createWeeklyPlan = function(result) {
 window.generateCategoryAdvice = function(category, result) {
   const emissions = result.categories[category] || 0;
   const total = result.totalMonthlyKg;
-  const percent = total > 0 ? Math.round((emissions / total) * 100) : 0;
+  const percent = window.calculatePercent(emissions, total);
   
   let obs = "";
   let reason = "";
@@ -198,7 +198,7 @@ window.generateCategoryAdvice = function(category, result) {
       impact = "Allows you to target reductions where they are easiest for you.";
   }
 
-  return `### ${category.charAt(0).toUpperCase() + category.slice(1)} Emissions Guide
+  return `### ${window.formatCategoryName(category)} Emissions Guide
   
 **Observation:** ${obs}
 **Reason:** ${reason}

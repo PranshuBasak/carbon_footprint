@@ -101,7 +101,8 @@ window.renderCategoryBars = function(result) {
     labelWrap.className = "bar-label-wrap";
     
     const iconSvg = window.categoryIcons[name] || "";
-    const cleanName = name.charAt(0).toUpperCase() + name.slice(1);
+    const cleanName = window.formatCategoryName(name);
+    // Trusted inline SVG comes from the local categoryIcons dictionary.
     labelWrap.innerHTML = `${iconSvg} <span>${cleanName}</span>`;
 
     const track = document.createElement("div");
@@ -122,7 +123,7 @@ window.renderCategoryBars = function(result) {
 
     track.appendChild(fill);
 
-    const percentText = total > 0 ? ` (${Math.round((val / total) * 100)}%)` : "";
+    const percentText = total > 0 ? ` (${window.calculatePercent(val, total)}%)` : "";
     const valueText = document.createElement("strong");
     valueText.className = "bar-value";
     valueText.textContent = `${val} kg${percentText}`;
@@ -150,10 +151,10 @@ window.renderDashboard = function(result) {
   const yearlyEl = document.getElementById("total-yearly-value");
   const contributorEl = document.getElementById("biggest-contributor-name");
 
-  if (monthlyEl) monthlyEl.textContent = `${result.totalMonthlyKg} kg`;
-  if (yearlyEl) yearlyEl.textContent = `${result.totalYearlyKg.toLocaleString()} kg`;
+  if (monthlyEl) monthlyEl.textContent = window.formatKg(result.totalMonthlyKg);
+  if (yearlyEl) yearlyEl.textContent = window.formatKg(result.totalYearlyKg);
   if (contributorEl) {
-    contributorEl.textContent = result.highestCategory.toUpperCase();
+    contributorEl.textContent = window.formatCategoryName(result.highestCategory).toUpperCase();
     contributorEl.className = "highlight-category " + result.highestCategory;
   }
 
@@ -228,6 +229,7 @@ window.renderRecommendations = function(result, preferences) {
 
     const iconSvg = window.categoryIcons[action.category] || "";
 
+    // Trusted template composed from the local action library and inline SVG dictionary.
     card.innerHTML = `
       <div class="action-card-header">
         <span class="action-category">${iconSvg} ${action.category}</span>
@@ -236,8 +238,8 @@ window.renderRecommendations = function(result, preferences) {
           <span class="badge cost-${action.cost}">${action.cost === "free" ? "Free" : "Low Cost"}</span>
         </div>
       </div>
-      <h3 class="action-title">${action.title}</h3>
-      <p class="action-description">${action.explanation}</p>
+      <h3 class="action-title">${window.escapeHtml(action.title)}</h3>
+      <p class="action-description">${window.escapeHtml(action.explanation)}</p>
       <div class="action-footer">
         <span class="action-saving">-${action.estimatedSavingKgMonthly} kg CO₂e/mo</span>
         <label class="checkbox-container">
@@ -331,7 +333,7 @@ window.renderAssistantMessage = function(sender, text) {
   const fullHistory = document.getElementById("full-chat-history");
   const popupHistory = document.getElementById("popup-chat-history");
 
-  let cleanText = text;
+  let cleanText = window.escapeHtml(text);
 
   cleanText = cleanText.replace(/^### (.*$)/gim, '<h4 class="chat-header-styled">$1</h4>');
 
@@ -416,6 +418,7 @@ function appendChatBubble(container, sender, htmlText) {
     </div>`;
   }
 
+  // Trusted avatar markup is static; message HTML was escaped before lightweight formatting.
   msgDiv.innerHTML = `
     ${sender === "terra" ? avatarHTML : ""}
     <div class="message-bubble">

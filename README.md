@@ -23,7 +23,7 @@
 ---
 
 ## 3. Tech Stack & Constraints
-- **Core Technologies:** HTML5 (Semantic elements), CSS3 (Custom properties/variables, responsive flexbox/grid), Vanilla JavaScript (ES6 Modules).
+- **Core Technologies:** HTML5 (semantic elements), CSS3 (custom properties/variables, responsive flexbox/grid), Vanilla JavaScript (deferred browser scripts).
 - **Asset Strategy:** Strictly inline SVG vectors. No external icon libraries or image assets.
 - **Libraries/APIs:** None. Built entirely with raw vanilla components (no React, Chart.js, Tailwind, or external LLM API).
 - **Storage:** Browser `localStorage` (runs completely locally).
@@ -73,8 +73,43 @@ $$\text{Total Yearly Footprint } (kg) = \text{Total Monthly Footprint} \times 12
 
 ---
 
-## 6. Accessibility & Performance
-- **Contrast:** Adheres to WCAG AAA/AA requirements using high-contrast dark green (`#1b7a43`) and slate charcoal (`#1e293b`) text against off-white surfaces.
+## 6. Testing & Quality Evidence
+The project includes a no-dependency Node.js test suite so evaluators can verify the core logic without installing a framework.
+
+```bash
+npm test
+```
+
+The test runner validates:
+- Calculator math for the demo profile, yearly/monthly totals, highest category, and Eco Score.
+- Edge cases such as invalid numeric input, unknown commute modes, zero totals, and high emissions.
+- Terra assistant intent detection across common user prompts and context-aware replies.
+- Personalized recommendation ordering by highest category, budget, and effort preference.
+- `localStorage` save/load/clear behavior, including corrupt JSON fallback.
+- Static accessibility checks for labels, heading order, and accessible-name alignment.
+
+The code is intentionally split by responsibility:
+- `js/data.js` keeps emission factors, actions, and assistant copy.
+- `js/calculator.js` contains pure footprint calculations.
+- `js/assistant.js` contains rule-based intent and reply logic.
+- `js/storage.js` isolates browser storage.
+- `js/ui.js` handles rendering.
+- `js/utils.js` centralizes formatting, numeric coercion, and safe text escaping.
+
+---
+
+## 7. Challenge Compliance Checklist
+- **Public GitHub Repository:** Intended for public submission at `https://github.com/PranshuBasak/carbon_footprint`.
+- **Single Branch:** Work is kept on `main`.
+- **Repository Size:** Source files are lightweight static assets and no large media files are included.
+- **No Dependencies:** No runtime or dev dependencies are required; `package.json` only defines the test command.
+- **No External APIs:** Terra is rule-based and does not call an LLM or third-party service.
+- **Privacy:** No login, analytics, cookies, backend, or network data collection. User inputs remain in browser `localStorage`.
+
+---
+
+## 8. Accessibility & Performance
+- **Contrast:** Adheres to WCAG AAA/AA requirements using high-contrast dark green (`#146c39`) and slate charcoal (`#1e293b`) text against off-white surfaces.
 - **Forms:** Fully accessible using explicit `<label for="...">` linking and validation guidelines.
 - **Keyboard Friendly:** Clean `:focus-visible` styling for form controls, navigation tabs, and buttons.
 - **Load Speed:** Extremely high performance due to pure static design with zero external network requests.

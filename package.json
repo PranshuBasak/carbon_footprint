@@ -1,0 +1,9 @@
+{
+  "name": "carbon-companion-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static carbon footprint assistant with no runtime dependencies.",
+  "scripts": {
+    "test": "node tests/run-tests.js"
+  }
+}

@@ -3,10 +3,10 @@
  * Formula: (electricityKwh * factor) / householdSize
  */
 window.calculateElectricity = function(profile) {
-  const kwh = parseFloat(profile.electricityKwh) || 0;
-  const householdSize = Math.max(1, parseInt(profile.householdSize) || 1);
+  const kwh = window.toNonNegativeNumber(profile.electricityKwh);
+  const householdSize = window.toPositiveInteger(profile.householdSize);
   const factor = window.emissionFactors.electricity.defaultKgPerKwh;
-  return Math.round((kwh * factor) / householdSize);
+  return window.roundKg((kwh * factor) / householdSize);
 };
 
 /**
@@ -14,23 +14,24 @@ window.calculateElectricity = function(profile) {
  * Formula: weeklyCommuteKm * factor * (52 / 12)
  */
 window.calculateTransport = function(profile) {
-  const distance = parseFloat(profile.weeklyCommuteKm) || 0;
+  const distance = window.toNonNegativeNumber(profile.weeklyCommuteKm);
   const mode = profile.commuteMode || "walk";
-  
-  let factorKey = "walkKgPerKm";
-  if (mode === "car") factorKey = "carKgPerKm";
-  else if (mode === "bike") factorKey = "bikeKgPerKm";
-  else if (mode === "bus") factorKey = "busKgPerKm";
-  else if (mode === "train") factorKey = "trainKgPerKm";
-  else if (mode === "walk") factorKey = "walkKgPerKm";
-  else if (mode === "cycle") factorKey = "cycleKgPerKm";
+  const factorKeysByMode = {
+    car: "carKgPerKm",
+    bike: "bikeKgPerKm",
+    bus: "busKgPerKm",
+    train: "trainKgPerKm",
+    walk: "walkKgPerKm",
+    cycle: "cycleKgPerKm"
+  };
+  const factorKey = factorKeysByMode[mode] || "walkKgPerKm";
 
   const factor = window.emissionFactors.transport[factorKey] !== undefined 
     ? window.emissionFactors.transport[factorKey] 
     : 0;
 
   const weeksPerMonth = 52 / 12;
-  return Math.round(distance * factor * weeksPerMonth);
+  return window.roundKg(distance * factor * weeksPerMonth);
 };
 
 /**
@@ -62,9 +63,9 @@ window.calculateShopping = function(profile) {
  * Formula: (flightsPerYear * factor) / 12
  */
 window.calculateFlights = function(profile) {
-  const flights = parseFloat(profile.flightsPerYear) || 0;
+  const flights = window.toNonNegativeNumber(profile.flightsPerYear);
   const factor = window.emissionFactors.flights.averageKgPerFlight;
-  return Math.round((flights * factor) / 12);
+  return window.roundKg((flights * factor) / 12);
 };
 
 /**
@@ -73,7 +74,8 @@ window.calculateFlights = function(profile) {
  */
 window.calculateEcoScore = function(yearlyKg) {
   const max = 6000;
-  const score = 100 - Math.min((yearlyKg / max) * 100, 100);
+  const safeYearlyKg = window.toNonNegativeNumber(yearlyKg);
+  const score = 100 - Math.min((safeYearlyKg / max) * 100, 100);
   return Math.round(score);
 };
 

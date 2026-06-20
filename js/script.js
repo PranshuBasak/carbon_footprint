@@ -212,13 +212,13 @@ function bindFormEvents() {
 
     // Collect profile data
     const profile = {
-      householdSize: parseInt(document.getElementById("householdSize").value) || 1,
+      householdSize: window.toPositiveInteger(document.getElementById("householdSize").value),
       country: document.getElementById("country").value,
-      electricityKwh: parseFloat(document.getElementById("electricityKwh").value) || 0,
+      electricityKwh: window.toNonNegativeNumber(document.getElementById("electricityKwh").value),
       commuteMode: document.getElementById("commuteMode").value,
-      weeklyCommuteKm: parseFloat(document.getElementById("weeklyCommuteKm").value) || 0,
+      weeklyCommuteKm: window.toNonNegativeNumber(document.getElementById("weeklyCommuteKm").value),
       dietType: document.getElementById("dietType").value,
-      flightsPerYear: parseFloat(document.getElementById("flightsPerYear").value) || 0,
+      flightsPerYear: window.toNonNegativeNumber(document.getElementById("flightsPerYear").value),
       recyclingHabit: document.getElementById("recyclingHabit").value,
       shoppingFrequency: document.getElementById("shoppingFrequency").value,
       preference: {
@@ -263,7 +263,7 @@ function bindFormEvents() {
  * Validate a specific form input field.
  */
 function validateField(input) {
-  const val = parseFloat(input.value);
+  const val = window.toFiniteNumber(input.value, Number.NaN);
   
   if (isNaN(val) || val < 0) {
     window.showValidationError(input.id, "Please enter a valid non-negative number.");
@@ -473,10 +473,10 @@ function runSimulatorCalculation() {
   if (!currentResult) return;
 
   // Read Inputs
-  const elReduction = parseFloat(document.getElementById("sim-electricity")?.value) || 0;
-  const commuteDaysReduction = parseFloat(document.getElementById("sim-commute")?.value) || 0;
+  const elReduction = window.toNonNegativeNumber(document.getElementById("sim-electricity")?.value);
+  const commuteDaysReduction = window.toNonNegativeNumber(document.getElementById("sim-commute")?.value);
   const targetDiet = document.getElementById("sim-diet")?.value || "current";
-  const shoppingReduction = parseFloat(document.getElementById("sim-shopping")?.value) || 0;
+  const shoppingReduction = window.toNonNegativeNumber(document.getElementById("sim-shopping")?.value);
 
   // 1. Electricity
   const baseElectricity = currentResult.categories.electricity || 0;
@@ -514,8 +514,8 @@ function runSimulatorCalculation() {
   const newYearlyTotal = newMonthlyTotal * 12;
   const newScore = window.calculateEcoScore(newYearlyTotal);
 
-  if (monthlySavedVal) monthlySavedVal.textContent = `${totalMonthlySavings} kg`;
-  if (yearlySavedVal) yearlySavedVal.textContent = `${totalYearlySavings.toLocaleString()} kg`;
+  if (monthlySavedVal) monthlySavedVal.textContent = window.formatKg(totalMonthlySavings);
+  if (yearlySavedVal) yearlySavedVal.textContent = window.formatKg(totalYearlySavings);
   if (newMonthlyVal) newMonthlyVal.textContent = `${newMonthlyTotal} kg CO₂e`;
   
   if (newScoreVal) {
@@ -542,6 +542,7 @@ function drawComparisonSVG(baselineTotal, improvedTotal) {
   const baseWidth = (baselineTotal / maxVal) * 100;
   const impWidth = (improvedTotal / maxVal) * 100;
 
+  // Trusted internal template with numeric widths derived from calculated totals.
   container.innerHTML = `
     <div class="sim-chart-bar-row">
       <div class="sim-bar-label">Current:</div>

@@ -13,7 +13,7 @@
   <!-- Header -->
   <header>
     <div class="header-container">
-      <a href="#page-home" class="brand nav-link" aria-label="Carbon Companion AI Home">
+      <a href="#page-home" class="brand nav-link">
         <!-- Logo SVG -->
         <svg class="logo-svg" width="40" height="40" viewBox="0 0 48 48" role="img" aria-label="Carbon Companion logo">
           <circle cx="24" cy="24" r="20" fill="#DFF7E8"/>
@@ -77,7 +77,8 @@
       </section>
 
       <!-- Feature Cards Section -->
-      <section class="features-grid">
+      <section class="features-grid" aria-labelledby="features-title">
+        <h2 id="features-title" class="sr-only">Core Features</h2>
         <div class="feature-card">
           <div class="feature-icon-wrapper">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -139,7 +140,7 @@
                 <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
               </svg>
             </div>
-            <h4>Carbon Footprint</h4>
+            <h3>Carbon Footprint</h3>
             <p>
               A carbon footprint represents the total volume of greenhouse gases (GHGs)—such as carbon dioxide, methane, and nitrous oxide—emitted directly or indirectly by an individual, household, event, or product. It is traditionally quantified in weight (kilograms or metric tons) of carbon dioxide equivalents.
             </p>
@@ -155,7 +156,7 @@
                 <line x1="15" y1="12" x2="16" y2="12"></line>
               </svg>
             </div>
-            <h4>CO₂e (Carbon Dioxide Equivalent)</h4>
+            <h3>CO₂e (Carbon Dioxide Equivalent)</h3>
             <p>
               Not all greenhouse gases are created equal. Methane traps around 28 times more heat than carbon dioxide over 100 years. To simplify tracking, scientists use <strong>CO₂e</strong> as a universal unit of measurement. It standardizes the warming impact of various gases into the equivalent mass of CO₂ required to cause the same greenhouse effect.
             </p>
@@ -170,7 +171,7 @@
                 <line x1="9" y1="17" x2="15" y2="17"></line>
               </svg>
             </div>
-            <h4>Emission Factors</h4>
+            <h3>Emission Factors</h3>
             <p>
               How do we know that riding a motorbike for 10 km produces a certain footprint? Carbon accounting relies on <strong>Emission Factors</strong>. These are standardized coefficients that convert activities (e.g., consuming 1 kWh of grid electricity or eating a high-meat diet) into their corresponding mass of CO₂e based on lifecycle analysis studies.
             </p>
@@ -185,7 +186,7 @@
 
         <div class="glossary-grid">
           <div class="glossary-card">
-            <h4>Emission Scopes (Scopes 1, 2, & 3)</h4>
+            <h3>Emission Scopes (Scopes 1, 2, & 3)</h3>
             <p>
               Emissions are grouped into three categories to prevent double counting:
             </p>
@@ -197,21 +198,21 @@
           </div>
 
           <div class="glossary-card">
-            <h4>Eco Score</h4>
+            <h3>Eco Score</h3>
             <p>
               Your <strong>Eco Score</strong> is an index rating from 0 to 100 designed to measure how sustainable your baseline footprint is compared to international climate targets. A score of 100 represents a highly sustainable, low-carbon lifestyle aligned with keeping global warming below the critical 1.5°C threshold.
             </p>
           </div>
 
           <div class="glossary-card">
-            <h4>Mitigation vs. Offsetting</h4>
+            <h3>Mitigation vs. Offsetting</h3>
             <p>
               <strong>Mitigation</strong> means actively reducing or preventing emissions at their source—like choosing to bike instead of drive, or lowering heating use. <strong>Offsetting</strong> involves compensating for emissions by funding external projects that absorb carbon (e.g., tree planting). Direct mitigation is always preferred because it prevents carbon from entering the atmosphere in the first place.
             </p>
           </div>
 
           <div class="glossary-card">
-            <h4>What-If Simulation</h4>
+            <h3>What-If Simulation</h3>
             <p>
               A predictive tool that models hypothetical reductions (e.g., "What if I cut down shopping by 30%?"). This helps you identify the most efficient lifestyle modifications before committing to them, maximizing carbon reduction impact.
             </p>
@@ -531,21 +532,21 @@
               <div class="sim-metric-grid">
                 <div class="sim-metric-box sim-savings-box">
                   <span>Monthly Savings</span>
-                  <h4 id="sim-monthly-saved">0 kg</h4>
+                  <p id="sim-monthly-saved" class="sim-metric-value">0 kg</p>
                 </div>
                 <div class="sim-metric-box sim-savings-box">
                   <span>Yearly Savings</span>
-                  <h4 id="sim-yearly-saved">0 kg</h4>
+                  <p id="sim-yearly-saved" class="sim-metric-value">0 kg</p>
                 </div>
               </div>
 
               <div class="sim-new-summary">
                 <div>
-                  <h5>New Projected Total</h5>
+                  <h3>New Projected Total</h3>
                   <p id="sim-new-monthly-total">0 kg CO₂e</p>
                 </div>
                 <div class="sim-new-summary-metrics">
-                  <h5>Projected Eco Score</h5>
+                  <h3>Projected Eco Score</h3>
                   <p id="sim-new-score" class="sim-score-value">0 / 100</p>
                 </div>
               </div>
@@ -749,13 +750,13 @@
 
         <div class="methodology-notes">
           <div>
-            <h4>Why these numbers?</h4>
+            <h3>Why these numbers?</h3>
             <p>
               The values correspond to global educational averages compiled from resources like the US EPA (Environmental Protection Agency) and DEFRA (Department for Environment, Food & Rural Affairs).
             </p>
           </div>
           <div>
-            <h4>Scope Boundaries</h4>
+            <h3>Scope Boundaries</h3>
             <p>
               Our assessment evaluates direct scope 1 emissions (personal fuel combustion in vehicles), scope 2 emissions (purchased household electricity), and simplified scope 3 emissions (indirect food lifecycle, waste decomposition, and consumer purchase manufacturing).
             </p>
@@ -816,7 +817,7 @@
 
   <!-- Persistent Site-Wide Floating Chat Popup Window -->
   <div id="floating-chat-container" class="floating-chat-container">
-    <button id="chat-launcher-btn" class="chat-launcher-btn" aria-label="Toggle chat bubble with Terra">
+    <button id="chat-launcher-btn" class="chat-launcher-btn" aria-label="Coach Terra chat">
       <svg class="companion-avatar-mini" width="32" height="32" viewBox="0 0 96 96" fill="none" aria-hidden="true">
         <circle cx="48" cy="48" r="42" fill="#EAFBF0"/>
         <rect x="24" y="30" width="48" height="38" rx="18" fill="#FFFFFF" stroke="#1F8F4D" stroke-width="3"/>
@@ -891,6 +892,7 @@
 
   <!-- Scripts sequentially loaded -->
   <script src="js/data.js" defer></script>
+  <script src="js/utils.js" defer></script>
   <script src="js/calculator.js" defer></script>
   <script src="js/storage.js" defer></script>
   <script src="js/assistant.js" defer></script>

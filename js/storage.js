@@ -21,7 +21,6 @@ window.loadProfile = function() {
     const data = localStorage.getItem(PROFILE_KEY);
     return data ? JSON.parse(data) : null;
   } catch (e) {
-    console.error("Failed to load profile from localStorage:", e);
     return null;
   }
 };
@@ -45,7 +44,6 @@ window.loadResult = function() {
     const data = localStorage.getItem(RESULT_KEY);
     return data ? JSON.parse(data) : null;
   } catch (e) {
-    console.error("Failed to load result from localStorage:", e);
     return null;
   }
 };
@@ -69,7 +67,6 @@ window.loadCompletedActions = function() {
     const data = localStorage.getItem(COMPLETED_ACTIONS_KEY);
     return data ? JSON.parse(data) : [];
   } catch (e) {
-    console.error("Failed to load completed actions from localStorage:", e);
     return [];
   }
 };
